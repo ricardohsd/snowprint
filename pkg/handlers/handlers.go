@@ -11,15 +11,32 @@ import (
 
 // Server represents the HTTP server with its dependencies
 type Server struct {
-	validator *validator.Validator
-	store     *buffer.Store
+	validator  *validator.Validator
+	store      *buffer.Store
+	workerPool *WorkerPool
+	usePool    bool // flag to enable/disable worker pool
 }
 
-// NewServer creates a new server instance
+// NewServer creates a new server instance with worker pool enabled
 func NewServer(v *validator.Validator, store *buffer.Store) *Server {
+	// Create worker pool with queue size of 10000
+	pool := NewWorkerPool(v, 10000)
+
+	return &Server{
+		validator:  v,
+		store:      store,
+		workerPool: pool,
+		usePool:    true,
+	}
+}
+
+// NewServerWithoutPool creates a new server instance without worker pool
+// Useful for testing or low-traffic scenarios
+func NewServerWithoutPool(v *validator.Validator, store *buffer.Store) *Server {
 	return &Server{
 		validator: v,
 		store:     store,
+		usePool:   false,
 	}
 }
 
@@ -63,8 +80,13 @@ func (s *Server) ValidateHandler(w http.ResponseWriter, r *http.Request) {
 		Timestamp:   ts,
 	}
 
-	// Validate the request (stores and calculates score)
-	result := s.validator.Validate(request)
+	// Validate the request using worker pool if enabled
+	var result validator.Result
+	if s.usePool && s.workerPool != nil {
+		result = s.workerPool.Submit(request)
+	} else {
+		result = s.validator.Validate(request)
+	}
 
 	// Send response
 	w.Header().Set("Content-Type", "application/json")

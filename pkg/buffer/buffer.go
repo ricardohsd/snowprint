@@ -70,39 +70,39 @@ func (cb *CircularBuffer) GetAll() []Request {
 	return result
 }
 
-// Store manages circular buffers for multiple fingerprints
-type Store struct {
+// Shard represents a single shard of the store
+type Shard struct {
 	buffers map[string]*CircularBuffer
 	maxSize int
 	mu      sync.RWMutex
 }
 
-// NewStore creates a new request store
-func NewStore(maxSize int) *Store {
-	return &Store{
+// NewShard creates a new shard
+func NewShard(maxSize int) *Shard {
+	return &Shard{
 		buffers: make(map[string]*CircularBuffer),
 		maxSize: maxSize,
 	}
 }
 
-// Add adds a request to the store
-func (rs *Store) Add(req Request) {
-	rs.mu.Lock()
-	buffer, exists := rs.buffers[req.Fingerprint]
+// Add adds a request to the shard
+func (s *Shard) Add(req Request) {
+	s.mu.Lock()
+	buffer, exists := s.buffers[req.Fingerprint]
 	if !exists {
-		buffer = NewCircularBuffer(rs.maxSize)
-		rs.buffers[req.Fingerprint] = buffer
+		buffer = NewCircularBuffer(s.maxSize)
+		s.buffers[req.Fingerprint] = buffer
 	}
-	rs.mu.Unlock()
+	s.mu.Unlock()
 
 	buffer.Add(req)
 }
 
 // GetHistory returns the history of requests for a fingerprint
-func (rs *Store) GetHistory(fingerprint string) []Request {
-	rs.mu.RLock()
-	buffer, exists := rs.buffers[fingerprint]
-	rs.mu.RUnlock()
+func (s *Shard) GetHistory(fingerprint string) []Request {
+	s.mu.RLock()
+	buffer, exists := s.buffers[fingerprint]
+	s.mu.RUnlock()
 
 	if !exists {
 		return []Request{}
