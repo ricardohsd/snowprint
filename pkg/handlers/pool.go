@@ -15,9 +15,9 @@ type Job struct {
 
 // WorkerPool manages a pool of workers for processing validation jobs
 type WorkerPool struct {
-	jobQueue  chan Job
-	workerWg  sync.WaitGroup
-	validator *validator.Validator
+	jobQueue   chan Job
+	workerWg   sync.WaitGroup
+	validator  *validator.Validator
 	numWorkers int
 }
 
@@ -52,12 +52,8 @@ func (wp *WorkerPool) worker(id int) {
 		// Process the validation
 		result := wp.validator.Validate(job.Request)
 
-		// Send result back
-		select {
-		case job.ResultCh <- result:
-		default:
-			// Channel closed or not ready, skip
-		}
+		// Block until received
+		job.ResultCh <- result
 	}
 }
 
