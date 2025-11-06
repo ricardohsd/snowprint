@@ -1,0 +1,11 @@
+{
+  "buffer_size": 5,
+  "valid_path": ["/a", "/b", "/c", "/d"],
+  "interval": "5s",
+  "weights": {
+    "out_of_order": 1.0,
+    "out_of_time_window": 0.3,
+    "missing_path": 0.5
+  },
+  "anomaly_threshold": 1.0
+}
