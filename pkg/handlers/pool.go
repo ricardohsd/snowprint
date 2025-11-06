@@ -1,9 +1,9 @@
 package handlers
 
 import (
-	"pedagio/pkg/buffer"
-	"pedagio/pkg/validator"
 	"runtime"
+	"snowprint/pkg/buffer"
+	"snowprint/pkg/validator"
 	"sync"
 )
 

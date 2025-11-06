@@ -2,8 +2,8 @@ package validator
 
 import (
 	"fmt"
-	"pedagio/pkg/buffer"
-	"pedagio/pkg/config"
+	"snowprint/pkg/buffer"
+	"snowprint/pkg/config"
 )
 
 // Violation represents a single violation detected

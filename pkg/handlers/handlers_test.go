@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	"pedagio/pkg/buffer"
-	"pedagio/pkg/config"
-	"pedagio/pkg/validator"
+	"snowprint/pkg/buffer"
+	"snowprint/pkg/config"
+	"snowprint/pkg/validator"
 	"testing"
 	"time"
 )

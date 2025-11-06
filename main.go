@@ -6,10 +6,10 @@ import (
 	"log"
 	"net/http"
 
-	"pedagio/pkg/buffer"
-	"pedagio/pkg/config"
-	"pedagio/pkg/handlers"
-	"pedagio/pkg/validator"
+	"snowprint/pkg/buffer"
+	"snowprint/pkg/config"
+	"snowprint/pkg/handlers"
+	"snowprint/pkg/validator"
 )
 
 func main() {
@@ -37,7 +37,7 @@ func main() {
 
 	// Start server
 	addr := fmt.Sprintf(":%s", *port)
-	log.Printf("Starting Pedagio server on %s", addr)
+	log.Printf("Starting Snowprint server on %s", addr)
 	if err := http.ListenAndServe(addr, mux); err != nil {
 		log.Fatalf("Server failed: %v", err)
 	}

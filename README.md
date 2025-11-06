@@ -1,6 +1,6 @@
-# Pedagio - Request Pattern Detection API
+# Snowprint - Request Pattern Detection API
 
-Pedagio is a Golang web API that detects abnormal request patterns by validating request sequences and timing intervals.
+Snowprint is a Golang web API that detects abnormal request patterns by validating request sequences and timing intervals.
 
 ## Features
 
@@ -14,7 +14,7 @@ Pedagio is a Golang web API that detects abnormal request patterns by validating
 ## Project Structure
 
 ```
-pedagio/
+snowprint/
 ├── main.go              # Application entry point
 ├── config.json          # Configuration file
 ├── README.md            # Documentation
@@ -218,20 +218,20 @@ Anomalous: false
 
 ```bash
 # Build
-go build -o pedagio
+go build -o snowprint
 
 # Run with default config
-./pedagio
+./snowprint
 
 # Run with custom config and port
-./pedagio -config custom-config.json -port 3000
+./snowprint -config custom-config.json -port 3000
 ```
 
 ## Example Usage
 
 ```bash
 # Start the server
-./pedagio
+./snowprint
 
 # Valid sequence: /a, /x, /b, /c, /y, /d
 curl -X POST http://localhost:8080/validate \

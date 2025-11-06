@@ -15,10 +15,10 @@ install: ## Install dependencies
 	go mod verify
 
 build: ## Build the application
-	go build -o pedagio main.go
+	go build -o snowprint main.go
 
 run: build ## Run the application
-	./pedagio -config $(CONFIG) -port $(PORT)
+	./snowprint -config $(CONFIG) -port $(PORT)
 
 test: ## Run all tests
 	go test -v ./...
@@ -44,7 +44,7 @@ benchmark-handlers: ## Run handlers package benchmarks only
 
 clean: ## Clean build artifacts and test cache
 	go clean
-	rm -f pedagio
+	rm -f snowprint
 	rm -f coverage.out coverage.html
 	go clean -testcache
 

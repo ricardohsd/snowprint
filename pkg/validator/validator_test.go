@@ -1,8 +1,8 @@
 package validator
 
 import (
-	"pedagio/pkg/buffer"
-	"pedagio/pkg/config"
+	"snowprint/pkg/buffer"
+	"snowprint/pkg/config"
 	"testing"
 	"time"
 )

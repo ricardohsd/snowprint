@@ -3,8 +3,8 @@ package handlers
 import (
 	"encoding/json"
 	"net/http"
-	"pedagio/pkg/buffer"
-	"pedagio/pkg/validator"
+	"snowprint/pkg/buffer"
+	"snowprint/pkg/validator"
 	"strings"
 	"time"
 )
